@@ -24,6 +24,7 @@
     "astro": "astro"
   },
   "type": "module",
+  "packageManager": "bun@1.4.5",
   "devDependencies": {
     "wrangler": "^4.80.0"
   }
