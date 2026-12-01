@@ -1,0 +1,4 @@
+# Cloudflare static assets headers.
+# Files under /_astro/ have content hashes in their names, so they never change.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -1,7 +1,10 @@
 {
   "name": "dingyuchen-github-io",
   "compatibility_date": "2025-05-21",
+  // Fully static site: no Worker script, assets are served straight from ./dist.
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
   }
 }

@@ -35,6 +35,14 @@ export default defineConfig({
 
   site: 'https://dingyuchen.github.io',
 
+  // Emit `resume.html` rather than `resume/index.html`, so links like `/resume`
+  // are served directly by Cloudflare static assets instead of 307-redirecting
+  // to `/resume/`.
+  trailingSlash: 'never',
+  build: {
+    format: 'file',
+  },
+
   integrations: [
     expressiveCode(),
     mdx({
