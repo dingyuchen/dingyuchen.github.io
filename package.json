@@ -2,20 +2,21 @@
   "name": "agreeable-ablation",
   "version": "0.0.1",
   "dependencies": {
-    "@astrojs/check": "0.9.9",
-    "@astrojs/compiler-rs": "0.2.2",
-    "@astrojs/mdx": "7.0.0",
-    "@astrojs/sitemap": "3.7.3",
-    "@tailwindcss/typography": "^0.5.19",
-    "@tailwindcss/vite": "^4.2.2",
-    "astro": "7.0.0",
-    "astro-expressive-code": "^0.41.7",
-    "katex": "^0.16.27",
+    "@astrojs/check": "0.9.12",
+    "@astrojs/compiler-rs": "0.5.3",
+    "@astrojs/markdown-remark": "7.3.10",
+    "@astrojs/mdx": "8.1.6",
+    "@astrojs/sitemap": "3.7.6",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "7.4.13",
+    "astro-expressive-code": "^0.44.4",
+    "katex": "^0.19.1",
     "rehype-highlight": "^7.0.2",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0",
-    "tailwindcss": "^4.2.2",
-    "typescript": "^5.9.3"
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
   },
   "scripts": {
     "dev": "astro dev",
@@ -26,6 +27,6 @@
   "type": "module",
   "packageManager": "bun@1.4.5",
   "devDependencies": {
-    "wrangler": "^4.80.0"
+    "wrangler": "^4.170.0"
   }
 }

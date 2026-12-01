@@ -9,6 +9,7 @@ import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
 
 import mdx from '@astrojs/mdx';
+import { unified } from '@astrojs/markdown-remark';
 import sitemap from "@astrojs/sitemap"
 import { rehypeExpressiveCodeOptions } from './ec.config.mjs';
 
@@ -47,10 +48,15 @@ export default defineConfig({
     expressiveCode(),
     mdx({
       syntaxHighlight: false,
+    }),
+    sitemap()],
+
+  markdown: {
+    processor: unified({
       remarkPlugins: [remarkMath],
       rehypePlugins: [[rehypeExpressiveCode, rehypeExpressiveCodeOptions], rehypeKatex],
     }),
-    sitemap()],
+  },
 
   vite: {
     plugins: [tailwindcss()]
