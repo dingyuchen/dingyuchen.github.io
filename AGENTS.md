@@ -175,3 +175,4 @@ export async function getStaticPaths() {
 If there is anything unconventional or if there exists certain pitfalls for agents that are not immediately obvious, add them to this section so that future agents will be able to get the task right in one go:
 
 - Avoid using `bun run dev` as it can cause instability. Instead, use `bun run build` to test changes and inspect the output directly.
+- Don't add long-lived `Cache-Control` rules (e.g. `immutable`) for build assets in `public/_headers`. Cloudflare applies `_headers` rules to 404 responses too, so during a deploy rollout a briefly-missing asset gets its 404 cached in browsers for the full duration. Built assets live in `/_assets/` (see `build.assets` in `astro.config.mjs`).
