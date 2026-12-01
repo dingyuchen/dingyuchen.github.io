@@ -42,6 +42,9 @@ export default defineConfig({
   trailingSlash: 'never',
   build: {
     format: 'file',
+    // Moved off the default `_astro` dir so browsers that cached 404s for old
+    // `/_astro/*` URLs (from a long-lived cache rule, since removed) fetch fresh copies.
+    assets: '_assets',
   },
 
   integrations: [
