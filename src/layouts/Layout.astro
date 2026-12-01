@@ -12,7 +12,9 @@ const { title, description = "Proof Of Concepts — turning shower thoughts into
 const pageTitle = title ? `${title} · Proof Of Concepts` : "Proof Of Concepts";
 
 const navLinks = [{ href: "/resume", label: "resume" }];
-const isActive = (href: string) => Astro.url.pathname.replace(/\/$/, "") === href;
+// With `build.format: 'file'` the build-time pathname is `/resume.html`.
+const currentPath = Astro.url.pathname.replace(/(\.html|\/)$/, "");
+const isActive = (href: string) => currentPath === href;
 ---
 
 <!doctype html>
