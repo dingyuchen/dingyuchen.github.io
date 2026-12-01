@@ -10,16 +10,123 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
+/*
+ * Color tokens. Components use these (bg-bg, text-fg, text-muted, border-line, ...)
+ * instead of paired light/dark utilities, so the palette lives in one place.
+ */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+}
+
+:root {
+  color-scheme: light;
+  --bg: #faf9f6;
+  --fg: #1d1c1a;
+  --muted: #5f5c56;
+  --subtle: #8f8b83;
+  --line: #e4e1d9;
+  --surface: #f1efe9;
+  --accent: #b0451c;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141413;
+  --fg: #e8e6e1;
+  --muted: #a8a49c;
+  --subtle: #78746c;
+  --line: #2b2a27;
+  --surface: #1d1c1a;
+  --accent: #e8916a;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-white text-gray-900 font-serif antialiased;
+    @apply bg-bg text-fg font-serif antialiased;
   }
 
-  [data-theme="dark"] body {
-    @apply bg-gray-950 text-gray-100;
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
   }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* Typography plugin, mapped onto the tokens (no prose-invert needed). */
+.prose {
+  --tw-prose-body: var(--fg);
+  --tw-prose-headings: var(--fg);
+  --tw-prose-lead: var(--muted);
+  --tw-prose-links: var(--fg);
+  --tw-prose-bold: var(--fg);
+  --tw-prose-counters: var(--subtle);
+  --tw-prose-bullets: var(--subtle);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--muted);
+  --tw-prose-quote-borders: var(--line);
+  --tw-prose-captions: var(--subtle);
+  --tw-prose-kbd: var(--fg);
+  --tw-prose-code: var(--fg);
+  --tw-prose-th-borders: var(--line);
+  --tw-prose-td-borders: var(--line);
+}
+
+.prose :where(h1, h2, h3, h4) {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.prose :where(a):not(:where(.not-prose, .not-prose *)) {
+  font-weight: inherit;
+  text-decoration-color: var(--subtle);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 150ms, text-decoration-color 150ms;
+}
+
+.prose :where(a):not(:where(.not-prose, .not-prose *)):hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+/* Inline code: quiet chip instead of backticks. */
+.prose :where(code):not(:where(pre *, .not-prose *)) {
+  font-weight: 400;
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.prose :where(code):not(:where(pre *, .not-prose *))::before,
+.prose :where(code):not(:where(pre *, .not-prose *))::after {
+  content: none;
+}
+
+/* Home link in the header: a bare line of code, no block chrome. */
+header .nav-code pre {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  font-size: 0.8125rem !important;
+  overflow: hidden !important;
+}
+
+header .nav-code .ec-line {
+  padding: 0 !important;
 }

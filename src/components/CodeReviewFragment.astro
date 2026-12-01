@@ -10,11 +10,11 @@ const { comment, body, language = "cpp" } = Astro.props;
 ---
 
 <div
-  class="my-6 rounded-lg border border-neutral-200 dark:border-neutral-700 overflow-hidden bg-[#f6f8fa] dark:bg-[#1f2428]"
+  class="my-6 rounded-md border border-line overflow-hidden bg-surface"
 >
   <Code lang={language} code={body} useDiffSyntax />
   <blockquote
-    class="not-prose p-4 text-lg italic bg-neutral-100 dark:bg-neutral-800 border-l-4 border-neutral-300 dark:border-neutral-600"
+    class="not-prose px-4 py-3 italic text-muted border-l-2 border-accent"
   >
     {comment}
   </blockquote>

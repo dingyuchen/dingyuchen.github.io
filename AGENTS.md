@@ -79,7 +79,8 @@ const { title, count = 0 } = Astro.props;
 
 - Use Tailwind utility classes for all styling
 - Use dark mode with `dark:` modifier (already configured)
-- Use `max-w-5xl mx-auto px-6` for container consistency
+- Use `max-w-3xl mx-auto px-6` for container consistency (resume viewer uses `max-w-4xl`)
+- Use the color tokens from `global.css` (`bg-bg`, `text-fg`, `text-muted`, `text-subtle`, `border-line`, `bg-surface`, `text-accent`) instead of paired `gray-*`/`dark:` utilities
 
 ### Content Collections
 
@@ -105,7 +106,7 @@ export const collections = { blog };
 
 - Use `dark:` modifier for dark mode styles
 - Theme toggle is in `src/layouts/Layout.astro`
-- Access theme via `document.documentElement.classList.contains('dark')`
+- Theme lives in `<html data-theme="light|dark">`, set before paint by an inline script (saved choice in localStorage, else system preference)
 
 ### File Organization
 

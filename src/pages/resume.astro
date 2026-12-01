@@ -1,0 +1,35 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const pdfUrl = "/resume/ding-yuchen.pdf";
+---
+
+<Layout title="Resume" description="Resume of Ding YuChen">
+	<section
+		class="max-w-4xl mx-auto px-6 pt-12 pb-6 md:pt-16 flex items-baseline justify-between gap-4"
+	>
+		<h1 class="text-3xl md:text-4xl font-semibold tracking-tight">Resume</h1>
+		<a
+			href={pdfUrl}
+			download="ding-yuchen-resume.pdf"
+			class="font-mono text-sm text-muted hover:text-fg underline underline-offset-4 decoration-1 decoration-subtle transition-colors"
+			>download pdf &darr;</a
+		>
+	</section>
+
+	<section class="max-w-4xl mx-auto px-6">
+		<object
+			data={pdfUrl}
+			type="application/pdf"
+			class="block w-full h-[85vh] rounded-md border border-line bg-surface"
+			aria-label="Resume PDF"
+		>
+			<p class="p-6 text-muted">
+				Your browser can't display PDFs inline.
+				<a href={pdfUrl} class="underline underline-offset-4 hover:text-accent"
+					>Open the resume</a
+				> instead.
+			</p>
+		</object>
+	</section>
+</Layout>
